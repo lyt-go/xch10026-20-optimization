@@ -31,6 +31,12 @@
       </span>
     </p>
 
+    <!-- 观测筛选/跨页选择/编录回执/复测交回 专属工作台（水文观测） -->
+    <ObsConsole v-if="meta.key === 'groundwater_obs'" />
+
+    <!-- 钻孔封孔核验入口（钻孔记录，K12 异常 G7 闭环） -->
+    <SealingConsole v-if="meta.key === 'borehole_record'" default-borehole="K12" />
+
     <!-- 钻孔进度看板 (borehole_record 专属) -->
     <div v-if="meta.key === 'borehole_record'" class="dashboard-section">
       <h3>钻孔进度看板</h3>
@@ -188,6 +194,8 @@
 <script setup lang="ts">
 import { toRef } from 'vue'
 import { useWorkbench } from '@/composables/useWorkbench'
+import ObsConsole from '@/obs/ObsConsole.vue'
+import SealingConsole from '@/obs/SealingConsole.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const moduleKeyRef = toRef(props, 'moduleKey')
@@ -199,7 +207,7 @@ const {
   stats, statusSummary, boreholeProgress, stratumVisualData,
   testLinkageData, statusBadge,
   resetFilters, exportRows, openCreate, submitCreate,
-  runAction, loadCrossSummary, rowClick,
+  runAction, loadCrossSummary, rowClick, reload,
 } = useWorkbench(moduleKeyRef)
 </script>
 

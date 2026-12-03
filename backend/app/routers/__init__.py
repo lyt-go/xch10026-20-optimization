@@ -1,6 +1,8 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
+"""业务路由汇总：工作流专用路由先注册，通用资源路由后注册。
 
-from app.routers import resource
+``/api/obs/...`` 与通用路由 ``/api/{module}/{entry_id}`` 形态相近，
+Starlette 按注册顺序匹配，因此 obs_workflow 必须排在 resource 前面。
+"""
+from app.routers import obs_workflow, resource
 
-ROUTERS = [resource]
+ROUTERS = [obs_workflow.router, resource.router]

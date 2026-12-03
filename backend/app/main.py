@@ -36,5 +36,7 @@ def overview() -> dict[str, object]:
 
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
-for module in ROUTERS:
-    app.include_router(module.router)
+# ROUTERS 中每个元素都是已实例化的 APIRouter（obs_workflow 已在包初始化时
+# 排在 resource 之前，保证 /api/obs/... 不被 /api/{module}/{entry_id} 抢占）。
+for api_router in ROUTERS:
+    app.include_router(api_router)
